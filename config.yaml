@@ -1,0 +1,33 @@
+# Document Image Analyzer — 全局配置
+# 标签维度：按需修改 tags 段，脚本零改动
+
+model:
+  api_base: "https://open.bigmodel.cn/api/paas/v4"
+  model: "glm-4v"
+  temperature: 0.3
+  max_tokens: 1024
+  retry: 2
+
+tags:
+  tone:       { label: "色调", options: ["暖", "冷", "中性", "黑白", "高饱和", "低饱和"] }
+  shot:       { label: "景别", options: ["特写", "近景", "中景", "全景", "远景"] }
+  setting:    { label: "场景", options: ["室内日景", "室内夜景", "室外日景", "室外黄昏", "室外夜景"] }
+  mood:       { label: "情绪", options: ["平静", "紧张", "温馨", "悲伤", "欢快", "压抑", "浪漫", "史诗", "神秘", "惊悚"] }
+  people:     { label: "人数", options: ["单人", "双人", "三人", "群像", "无人"] }
+  scene_type: { label: "场景类型", options: ["城市", "自然", "乡村", "室内住宅", "公共空间", "舞台", "交通工具", "其他"] }
+
+prompt:
+  system: "你是一个专业的视觉分析专家。请仔细观察图片，输出结构化的JSON分析结果。"
+  user_template: |
+    请分析这张图片，输出以下 JSON（不要添加任何其他文字，只输出 JSON）：
+    {
+      "description": "场景描述（80-150字，描述画面内容、构图、光影、氛围）",
+      "tags": {tag_schema}
+    }
+
+local:
+  sidecar_suffix: ".analysis.json"
+
+feishu:
+  temp_dir: "~/.hermes/tmp/document-images/"
+  output_base: "~/.hermes/stills/"
